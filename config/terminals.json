@@ -1,0 +1,128 @@
+[
+  {
+    "terminal_id": 1,
+    "name": "Anacortes Terminal",
+    "lat": 48.5073,
+    "lon": -122.6776,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 3,
+    "name": "Bainbridge Island Terminal",
+    "lat": 47.6234,
+    "lon": -122.5107,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 4,
+    "name": "Bremerton Terminal",
+    "lat": 47.5617,
+    "lon": -122.6245,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 5,
+    "name": "Clinton Terminal",
+    "lat": 47.9752,
+    "lon": -122.3496,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 7,
+    "name": "Colman Dock",
+    "lat": 47.6023,
+    "lon": -122.3382,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 8,
+    "name": "Coupeville Terminal",
+    "lat": 48.1593,
+    "lon": -122.6734,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 9,
+    "name": "Edmonds Terminal",
+    "lat": 47.8134,
+    "lon": -122.3843,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 10,
+    "name": "Fauntleroy Terminal",
+    "lat": 47.5231,
+    "lon": -122.3932,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 11,
+    "name": "Friday Harbor Terminal",
+    "lat": 48.5353,
+    "lon": -123.0138,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 12,
+    "name": "Kingston Terminal",
+    "lat": 47.7948,
+    "lon": -122.4945,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 13,
+    "name": "Lopez Island Terminal",
+    "lat": 48.5709,
+    "lon": -122.8980,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 14,
+    "name": "Mukilteo Terminal",
+    "lat": 47.9494,
+    "lon": -122.3048,
+    "radius_km": 3.0
+  },
+  {
+    "terminal_id": 15,
+    "name": "Orcas Island Terminal",
+    "lat": 48.5979,
+    "lon": -122.9437,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 16,
+    "name": "Point Defiance Terminal",
+    "lat": 47.3063,
+    "lon": -122.5148,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 18,
+    "name": "Shaw Island Terminal",
+    "lat": 48.5843,
+    "lon": -122.9296,
+    "radius_km": 1.5
+  },
+  {
+    "terminal_id": 20,
+    "name": "Southworth Terminal",
+    "lat": 47.5130,
+    "lon": -122.4991,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 22,
+    "name": "Tahlequah Terminal",
+    "lat": 47.3328,
+    "lon": -122.5070,
+    "radius_km": 2.0
+  },
+  {
+    "terminal_id": 21,
+    "name": "Vashon Island Terminal",
+    "lat": 47.5082,
+    "lon": -122.4638,
+    "radius_km": 2.0
+  }
+]

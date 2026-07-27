@@ -1,0 +1,60 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "summary": "Get upcoming Washington State Ferry departure times by voice.",
+          "examplePhrases": [
+            "Alexa, open charon",
+            "Alexa, ask charon about Bainbridge",
+            "Alexa, ask charon for departures to Bremerton"
+          ],
+          "keywords": [
+            "ferry",
+            "washington state ferries",
+            "wsf",
+            "departure",
+            "schedule",
+            "commute"
+          ],
+          "name": "Charon",
+          "description": "Charon gives Washington State ferry commuters instant access to upcoming departure times. Just state your destination and hear the next three departures with real-time service alerts."
+        }
+      },
+      "isAvailableWorldwide": false,
+      "distributionCountries": [
+        "US"
+      ],
+      "distributionMode": "PUBLIC",
+      "category": "TRAVEL_AND_TRANSPORTATION",
+      "testingInstructions": "Invoke with 'Alexa, open charon' and state a WSF destination terminal (e.g. Bainbridge, Bremerton, Seattle). The skill reads up to 3 upcoming departures with inline service alerts."
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "arn:aws:lambda:us-west-2:PLACEHOLDER:function:charon-dev"
+        },
+        "interfaces": []
+      }
+    },
+    "manifestVersion": "1.0",
+    "permissions": [
+      {
+        "name": "alexa::devices:all:geolocation:read"
+      }
+    ],
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "locales": {
+        "en-US": {
+          "privacyPolicyUrl": "https://example.com/charon/privacy",
+          "termsOfUseUrl": "https://example.com/charon/terms"
+        }
+      },
+      "containsAds": false,
+      "isExportCompliant": true,
+      "isChildDirected": false,
+      "usesPersonalInfo": true
+    }
+  }
+}

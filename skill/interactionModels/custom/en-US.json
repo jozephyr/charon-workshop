@@ -1,0 +1,56 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "charon",
+      "intents": [
+        {
+          "name": "GetDeparturesIntent",
+          "slots": [
+            {
+              "name": "destination",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "departures to {destination}",
+            "ferries to {destination}",
+            "ferry to {destination}",
+            "next ferry to {destination}",
+            "when is the next ferry to {destination}",
+            "what are the departures to {destination}",
+            "schedule to {destination}",
+            "boats to {destination}",
+            "next boat to {destination}",
+            "{destination}",
+            "heading to {destination}",
+            "going to {destination}",
+            "I want to go to {destination}",
+            "take me to {destination}",
+            "get me to {destination}",
+            "how do I get to {destination}",
+            "what time is the ferry to {destination}",
+            "what time is the next ferry to {destination}",
+            "when does the next ferry leave for {destination}",
+            "when is the next boat to {destination}"
+          ]
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        }
+      ]
+    }
+  }
+}

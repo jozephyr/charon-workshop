@@ -1,0 +1,82 @@
+# ─── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+wheels/
+.eggs/
+pip-wheel-metadata/
+share/python-wheels/
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.lcov
+nosetests.xml
+
+# ─── AWS CDK ──────────────────────────────────────────────────
+cdk/cdk.out/
+cdk/.cdk.staging/
+
+# ─── AWS SAM / Lambda packaging ───────────────────────────────
+.aws-sam/
+packaged.yaml
+*.zip
+
+# ─── Alexa / ASK CLI ─────────────────────────────────────────
+.ask/
+skill-package/.ask/
+
+# ─── IDE / Editor ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ─── Environment / Secrets ────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+creds.json
+
+# ─── Node (CDK CLI installs) ─────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ─── Misc ─────────────────────────────────────────────────────
+*.log
+*.bak
+*.tmp

@@ -1,0 +1,182 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  # ─────────────────────────────────────────────────────────────
+  # Gate 1: Lint
+  # SEC-CHANGE-002: CI/CD pipeline with lint/type/test gates
+  # ─────────────────────────────────────────────────────────────
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run ruff (lint)
+        run: ruff check src/ tests/
+
+      - name: Run ruff (format check)
+        run: ruff format --check src/ tests/
+
+  # ─────────────────────────────────────────────────────────────
+  # Gate 2: Type check
+  # ─────────────────────────────────────────────────────────────
+  typecheck:
+    name: Type check (mypy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run mypy
+        run: mypy src/
+
+  # ─────────────────────────────────────────────────────────────
+  # Gate 3: Unit tests
+  # ─────────────────────────────────────────────────────────────
+  unit-tests:
+    name: Unit tests (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run unit tests
+        run: |
+          pytest tests/unit/ \
+            --cov=src/charon \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            --cov-fail-under=50 \
+            -v
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-coverage
+          path: coverage.xml
+
+  # ─────────────────────────────────────────────────────────────
+  # Gate 4: Integration tests
+  # Uses the `responses` library to mock the WSF API — no live
+  # network calls required.
+  # ─────────────────────────────────────────────────────────────
+  integration-tests:
+    name: Integration tests (pytest + responses)
+    runs-on: ubuntu-latest
+    env:
+      # Dummy values satisfy env-var checks without hitting real services
+      WSF_API_KEY: ci-placeholder
+      CONFIG_BUCKET: charon-config-ci
+      ENVIRONMENT: ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run integration tests
+        run: |
+          pytest tests/integration/ \
+            -m "not e2e" \
+            -v
+
+  # ─────────────────────────────────────────────────────────────
+  # Gate 5: CDK synth
+  # SEC-CHANGE-001: All infrastructure as CDK code
+  # Validates CloudFormation output without deploying.
+  # ─────────────────────────────────────────────────────────────
+  cdk-synth:
+    name: CDK synth (validate CloudFormation)
+    runs-on: ubuntu-latest
+    env:
+      CDK_DEFAULT_REGION: us-west-2
+      # CDK_DEFAULT_ACCOUNT intentionally unset; synth does not require it
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install AWS CDK CLI
+        run: npm install -g aws-cdk@latest
+
+      - name: Install CDK Python dependencies
+        working-directory: cdk
+        run: pip install -r requirements.txt
+
+      - name: Install Lambda Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run CDK synth (dev)
+        working-directory: cdk
+        run: cdk synth --context env=dev --no-staging
+
+  # ─────────────────────────────────────────────────────────────
+  # Summary job: all gates must pass before merge is allowed.
+  # Configure this as the required status check in branch
+  # protection rules (SEC-CHANGE-003).
+  # ─────────────────────────────────────────────────────────────
+  ci-pass:
+    name: CI passed
+    needs: [lint, typecheck, unit-tests, integration-tests, cdk-synth]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Check all gates
+        run: |
+          if [[ "${{ needs.lint.result }}" != "success" || \
+                "${{ needs.typecheck.result }}" != "success" || \
+                "${{ needs.unit-tests.result }}" != "success" || \
+                "${{ needs.integration-tests.result }}" != "success" || \
+                "${{ needs.cdk-synth.result }}" != "success" ]]; then
+            echo "One or more CI gates failed."
+            exit 1
+          fi
+          echo "All CI gates passed."
